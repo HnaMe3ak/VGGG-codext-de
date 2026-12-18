@@ -1,0 +1,556 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./";
+
+/* Tailwind theme: color tokens (so bg-primary/text-foreground resolve to our vars) +
+   breakpoints. @theme inline keeps the var() reference (theme-swappable at runtime). */
+@theme inline {
+  --breakpoint-vp375: 375px;
+  --breakpoint-vp768: 768px;
+  --breakpoint-vp1280: 1280px;
+  --breakpoint-vp1920: 1920px;
+  --breakpoint-md: 572px;
+  --breakpoint-lg: 1025px;
+  --breakpoint-2xl: 1601px;
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-color-014: var(--color-014);
+  --color-color-015: var(--color-015);
+  --color-clr-0: var(--clr-0);
+  --color-clr-1: var(--clr-1);
+  --color-clr-2: var(--clr-2);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-color-001: var(--color-001);
+  --color-clr-3: var(--clr-3);
+  --color-clr-4: var(--clr-4);
+  --color-clr-5: var(--clr-5);
+  --color-clr-6: var(--clr-6);
+  --color-clr-7: var(--clr-7);
+  --color-clr-8: var(--clr-8);
+  --color-clr-9: var(--clr-9);
+  --color-color-004: var(--color-004);
+  --color-primary: var(--primary);
+  --color-surface: var(--surface);
+  --color-color-003: var(--color-003);
+  --color-color-007: var(--color-007);
+  --color-color-005: var(--color-005);
+  --color-clr-10: var(--clr-10);
+  --color-clr-11: var(--clr-11);
+  --color-clr-12: var(--clr-12);
+  --color-clr-13: var(--clr-13);
+  --color-clr-14: var(--clr-14);
+  --color-clr-15: var(--clr-15);
+  --color-clr-16: var(--clr-16);
+  --color-clr-17: var(--clr-17);
+  --color-clr-18: var(--clr-18);
+  --color-surface-4: var(--surface-4);
+  --color-color-008: var(--color-008);
+  --color-color-010: var(--color-010);
+  --color-color-009: var(--color-009);
+  --color-surface-5: var(--surface-5);
+  --color-clr-19: var(--clr-19);
+  --color-clr-20: var(--clr-20);
+  --color-surface-3: var(--surface-3);
+  --color-color-012: var(--color-012);
+  --color-clr-21: var(--clr-21);
+  --color-surface-7: var(--surface-7);
+  --color-color-021: var(--color-021);
+  --color-color-020: var(--color-020);
+  --color-surface-6: var(--surface-6);
+  --color-color-016: var(--color-016);
+  --color-accent: var(--accent);
+  --color-color-027: var(--color-027);
+  --color-clr-22: var(--clr-22);
+  --color-clr-23: var(--clr-23);
+  --color-clr-24: var(--clr-24);
+  --color-clr-25: var(--clr-25);
+  --color-clr-26: var(--clr-26);
+  --color-color-017: var(--color-017);
+  --color-color-019: var(--color-019);
+  --color-clr-27: var(--clr-27);
+  --color-clr-28: var(--clr-28);
+  --color-clr-29: var(--clr-29);
+  --color-clr-30: var(--clr-30);
+  --color-clr-31: var(--clr-31);
+  --color-color-018: var(--color-018);
+  --color-color-022: var(--color-022);
+  --color-color-023: var(--color-023);
+  --color-clr-32: var(--clr-32);
+  --color-clr-33: var(--clr-33);
+  --color-clr-34: var(--clr-34);
+  --color-clr-35: var(--clr-35);
+  --color-clr-36: var(--clr-36);
+  --color-clr-37: var(--clr-37);
+  --color-color-026: var(--color-026);
+  --color-clr-38: var(--clr-38);
+  --color-color-028: var(--color-028);
+  --color-color-011: var(--color-011);
+  --color-clr-39: var(--clr-39);
+  --color-clr-40: var(--clr-40);
+  --color-clr-41: var(--clr-41);
+  --color-clr-42: var(--clr-42);
+  --color-clr-43: var(--clr-43);
+  --color-clr-44: var(--clr-44);
+  --color-clr-45: var(--clr-45);
+  --color-clr-46: var(--clr-46);
+  --color-clr-47: var(--clr-47);
+  --color-surface-2: var(--surface-2);
+  --color-color-006: var(--color-006);
+  --color-color-024: var(--color-024);
+  --color-clr-48: var(--clr-48);
+  --color-clr-49: var(--clr-49);
+  --color-clr-50: var(--clr-50);
+  --color-clr-51: var(--clr-51);
+  --color-clr-52: var(--clr-52);
+  --color-color-013: var(--color-013);
+  --color-color-002: var(--color-002);
+  --color-color-025: var(--color-025);
+  --color-muted: var(--muted);
+  --color-clr-53: var(--clr-53);
+  --color-clr-54: var(--clr-54);
+  --color-clr-55: var(--clr-55);
+  --color-clr-56: var(--clr-56);
+  --color-clr-57: var(--clr-57);
+  --color-clr-58: var(--clr-58);
+}
+
+/* Design tokens (values). */
+:root {
+  --background: lab(97.1252 -0.128865 1.51824);
+  --foreground: lab(5.2862 -0.082694 1.11365);
+  --primary: lab(47.0329 -47.0239 31.4788);
+  --accent: lab(94.8026 -13.5965 7.9796);
+  --border: lab(90.1776 -0.189215 2.28006);
+  --muted-foreground: lab(44.3689 -0.233084 3.05345);
+  --muted: lab(65.2374 -0.185937 2.28229);
+  --surface: oklab(0.999994 0.0000455678 0.0000200868 / 0.1);
+  --surface-2: oklab(0.999994 0.0000455678 0.0000200868 / 0.2);
+  --surface-3: lab(94.8114 -0.159591 1.89885);
+  --surface-4: oklab(0.954998 -0.000445217 0.00500304 / 0.7);
+  --surface-5: oklab(0.974998 -0.000357926 0.00400728 / 0.8);
+  --surface-6: oklab(0.954998 -0.000445217 0.00500304 / 0.4);
+  --surface-7: oklab(0.999994 0.0000455677 0.0000200868 / 0.6);
+  --color-001: rgb(255, 255, 255);
+  --color-002: lab(95.379 -0.0974834 1.13813);
+  --color-003: rgb(236, 235, 230);
+  --color-004: lab(70.5521 -66.5147 45.8073);
+  --color-005: lab(78.503 -64.9265 39.7492);
+  --color-006: oklab(0.999994 0.0000455678 0.0000200868 / 0.85);
+  --color-007: rgb(20, 20, 19);
+  --color-008: rgb(255, 95, 87);
+  --color-009: rgb(40, 200, 64);
+  --color-010: rgb(254, 188, 46);
+  --color-011: oklab(0.999994 0.0000455678 0.0000200868 / 0.9);
+  --color-012: rgb(28, 28, 26);
+  --color-013: oklab(0.949998 -0.0397385 0.0211466 / 0.6);
+  --color-014: lab(98.2727 -0.0656247 0.758386);
+  --color-015: lab(7.24895 -0.104323 1.37895);
+  --color-016: oklab(0.18 -0.000350326 0.00398873 / 0.15);
+  --color-017: lab(47.2709 42.9082 69.2966);
+  --color-018: lab(63.3038 -18.433 -51.0407);
+  --color-019: oklab(0.769006 0.0640422 0.176756 / 0.15);
+  --color-020: oklab(0.18 -0.000350326 0.00398873 / 0.25);
+  --color-021: rgb(11, 42, 22);
+  --color-022: lab(40.4273 67.2623 53.7441);
+  --color-023: oklab(0.637009 0.214185 0.101411 / 0.12);
+  --color-024: oklab(0.999994 0.0000455678 0.0000200868 / 0.5);
+  --color-025: lab(2.76544 -0.0508279 0.717521);
+  --color-026: lab(59.0978 -58.6621 41.2579);
+  --color-027: oklab(0.629997 -0.150094 0.0798177 / 0.12);
+  --color-028: oklab(0.999994 0.0000455678 0.0000200868 / 0.75);
+}
+
+:root {
+  /* fonts */
+  --font-body: Geist, "Geist Fallback";
+  --font-001: "Geist Mono", "Geist Mono Fallback";
+  /* fontSizes */
+  --font-size-001: 9.6px;
+  --font-size-002: 9.92px;
+  --font-size-003: 10.4px;
+  --font-size-004: 11.2px;
+  --font-size-005: 11.52px;
+  --font-size-006: 11.84px;
+  --font-size-007: 12px;
+  --font-size-008: 12.8px;
+  --font-size-009: 13.12px;
+  --font-size-010: 14px;
+  --font-size-011: 15.2px;
+  --font-size-012: 15.6px;
+  --font-size-013: 16px;
+  --font-size-014: 16.8px;
+  --font-size-015: 18px;
+  --font-size-016: 24px;
+  --font-size-017: 33.6px;
+  --font-size-018: 44px;
+  --font-size-019: 46.4px;
+  --font-size-020: 48px;
+  --font-size-021: 72px;
+  /* fontWeights */
+  --font-weight-001: 400;
+  --font-weight-002: 500;
+  --font-weight-003: 600;
+  --font-weight-004: 700;
+  /* lineHeights */
+  --line-height-001: 24px;
+  --line-height-002: 20px;
+  --line-height-003: 16px;
+  --line-height-004: 17.28px;
+  --line-height-005: 28px;
+  --line-height-006: 17.76px;
+  --line-height-007: 22.8px;
+  --line-height-008: 16.8px;
+  --line-height-009: 74.88px;
+  --line-height-010: 48px;
+  --line-height-011: 12.8px;
+  --line-height-012: 32px;
+  --line-height-013: 14.8571px;
+  --line-height-014: 15.6px;
+  --line-height-015: 38.64px;
+  --line-height-016: 48.4px;
+  --line-height-017: 13.8667px;
+  --line-height-018: 14.88px;
+  --line-height-019: 50.112px;
+  --line-height-020: 14.4px;
+  /* spacing */
+  --space-001: -4px;
+  --space-002: -1px;
+  --space-003: 2px;
+  --space-004: 4px;
+  --space-005: 6px;
+  --space-006: 8px;
+  --space-007: 10px;
+  --space-008: 12px;
+  --space-009: 14px;
+  --space-010: 16px;
+  --space-011: 20px;
+  --space-012: 24px;
+  --space-013: 28px;
+  --space-014: 32px;
+  --space-015: 36px;
+  --space-016: 40px;
+  --space-017: 48px;
+  --space-018: 56px;
+  --space-019: 64px;
+  --space-020: 80px;
+  --space-021: 112px;
+  --space-022: 128px;
+  /* radii */
+  --radius-001: 3.35544e+07px;
+  --radius-002: 4px;
+  --radius-003: 7.2px;
+  --radius-004: 9.6px;
+  --radius-005: 12px;
+  --radius-006: 16.8px;
+  --radius-007: 21.6px;
+  --radius-008: 25.6px;
+  --radius-009: 26.4px;
+  --radius-010: 32px;
+  /* shadows */
+  --shadow-001: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.03) 0px 0px 0px 1px, lab(0 0 0 / 0.04) 0px 1px 2px 0px, lab(0 0 0 / 0.25) 0px 24px 64px -24px;
+  --shadow-002: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+  --shadow-003: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(0 0 0 / 0.05) 0px 1px 2px 0px, lab(0 0 0 / 0.45) 0px 24px 60px -28px;
+  --shadow-004: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px;
+  --shadow-005: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.999994 0.0000455678 0.0000200868 / 0.15) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+  /* zIndices */
+  --z-001: 10;
+  /* breakpoints */
+  --bp-375: 375px;
+  --bp-768: 768px;
+  --bp-1280: 1280px;
+  --bp-1920: 1920px;
+}
+
+:root {
+  --clr-0: oklab(0.914999 -0.000531882 0.00599825 / 0.7);
+  --clr-1: oklab(0.974998 -0.000357926 0.00400728 / 0.7);
+  --clr-2: rgba(0, 0, 0, 0);
+  --clr-3: rgba(0, 0, 0, 0.1);
+  --clr-4: oklch(0.629997 0.169997 151.997 / 0.16);
+  --clr-5: oklch(0.599992 0.149984 254.995 / 0.08);
+  --clr-6: oklch(0.18 0.00400408 none / 0.06);
+  --clr-7: rgb(0, 0, 0);
+  --clr-8: oklab(0.999998 -0.00000980496 0.0000234246 / 0.8);
+  --clr-9: rgba(0, 0, 0, 0.05);
+  --clr-10: oklch(0.629997 0.169997 151.997 / 0.22);
+  --clr-11: lab(49.6874 -46.8471 28.3188 / 0.55);
+  --clr-12: lab(37.2541 -27.8621 5.09465 / 0.35);
+  --clr-13: rgb(11, 12, 11);
+  --clr-14: rgb(15, 26, 19);
+  --clr-15: oklab(0.999994 0.0000455678 0.0000200868 / 0.25);
+  --clr-16: oklab(0.999994 0.0000455677 0.0000200868 / 0.7);
+  --clr-17: oklab(0 0 0 / 0.03);
+  --clr-18: lab(0 0 0 / 0.25);
+  --clr-19: oklab(0.999998 -0.00000980496 0.0000234246 / 0.95);
+  --clr-20: lab(0 0 0 / 0.35);
+  --clr-21: lab(0 0 0 / 0.45);
+  --clr-22: oklab(0.629997 -0.150094 0.0798177 / 0.045556);
+  --clr-23: oklab(0.629997 -0.150094 0.0798177 / 0.0753245);
+  --clr-24: oklab(0.629997 -0.150094 0.0798177 / 0.0144842);
+  --clr-25: rgb(255, 69, 0);
+  --clr-26: rgb(255, 73, 44);
+  --clr-27: rgb(22, 163, 74);
+  --clr-28: rgb(99, 102, 241);
+  --clr-29: rgb(82, 82, 82);
+  --clr-30: oklab(0.629997 -0.150094 0.0798177 / 0.0669207);
+  --clr-31: oklab(0.629997 -0.150094 0.0798177 / 0.0098283);
+  --clr-32: oklab(0.722997 -0.18884 0.110898 / 0.15);
+  --clr-33: rgb(16, 163, 127);
+  --clr-34: rgb(32, 128, 141);
+  --clr-35: rgb(142, 117, 255);
+  --clr-36: rgb(0, 120, 212);
+  --clr-37: rgb(0, 82, 204);
+  --clr-38: lab(52.6468 -0.0438988 -51.7831 / 0.12);
+  --clr-39: rgb(181, 179, 171);
+  --clr-40: rgb(163, 161, 152);
+  --clr-41: oklab(0.999994 0.0000455678 0.0000200868 / 0.45);
+  --clr-42: oklab(0.999994 0.0000455678 0.0000200868 / 0.15);
+  --clr-43: oklab(0.999994 0.0000455678 0.0000200868 / 0.65);
+  --clr-44: lab(100 0 0 / 0.35);
+  --clr-45: lab(73.1654 -52.6536 31.5667);
+  --clr-46: lab(0 0 0 / 0.75);
+  --clr-47: lab(59.2207 -53.0643 32.0588 / 0.45);
+  --clr-48: oklab(0.519999 -0.000702277 0.00798127 / 0.8);
+  --clr-49: lab(37.4616 -36.7971 22.9692);
+  --clr-50: oklab(0 0 0 / 0.4);
+  --clr-51: oklab(0.626998 -0.166653 0.0993012 / 0.7);
+  --clr-52: lab(31.8992 -37.6799 22.9088 / 0.45);
+  --clr-53: lab(6.29249 -0.165135 0.605819 / 0.95);
+  --clr-54: lab(0 0 0 / 0.55);
+  --clr-55: oklab(0.2 -0.00035052 0.00398922 / 0.85);
+  --clr-56: oklab(0.791996 -0.18403 0.0990587 / 0.6);
+  --clr-57: oklab(0.954998 -0.000445217 0.00500303 / 0.6);
+  --clr-58: lab(11.8701 -0.138298 1.91381);
+}
+
+@layer base {
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid currentColor; }
+html { -webkit-text-size-adjust: 100%; line-height: normal; }
+body { margin: 0; }
+ul, ol, menu { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea, optgroup { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; text-align: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+table { border-collapse: separate; border-spacing: 0; }
+img, picture, video, canvas, svg { display: inline-block; }
+/* Lottie runtime fit: the player re-mounts its svg/canvas into an absolute overlay that fills
+   the host's captured (per-viewport, definite) box. Force that runtime media to fit the box so
+   an aspect-mismatched viewBox (e.g. a portrait animation in a shorter, letterboxed source box)
+   can't inflate past the pinned height. Scoped to the runtime-marked host only. */
+[data-ditto-lottie] > div > svg, [data-ditto-lottie] > div > canvas { width: 100%; height: 100%; display: block; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+/* Neutralize UA text defaults to inherit so the generator's default-skipping is
+   correct: a property equal to its inherited value is simply not emitted. */
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+b, strong, th { font-weight: inherit; }
+em, i, cite, var, dfn, address, q { font-style: inherit; }
+small, big, sub, sup { font-size: inherit; }
+sub, sup { vertical-align: inherit; }
+code, kbd, samp, pre, tt, var { font-family: inherit; font-size: inherit; }
+mark { background-color: transparent; color: inherit; }
+abbr[title] { text-decoration: none; }
+fieldset, legend { min-width: 0; }
+
+/* fonts */
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/e9905c13380b.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/f27563af04a3.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/eec82954ecde.woff2") format("woff2");
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/9e2a7b2f5220.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/7701e3768dd5.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/7a27b8477c41.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/e9905c13380b.woff2") format("woff2");
+  unicode-range: U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/f27563af04a3.woff2") format("woff2");
+  unicode-range: U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/eec82954ecde.woff2") format("woff2");
+  unicode-range: U+2000-2001,U+2004-2008,U+200A,U+23B8-23BD,U+2500-259F;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/9e2a7b2f5220.woff2") format("woff2");
+  unicode-range: U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/7701e3768dd5.woff2") format("woff2");
+  unicode-range: U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/7a27b8477c41.woff2") format("woff2");
+  unicode-range: U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/9fd67d4ba126.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/173646d1e0b3.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/6d34e6559dd8.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/343e78251eb1.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/499ff429443c.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/9fd67d4ba126.woff2") format("woff2");
+  unicode-range: U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/173646d1e0b3.woff2") format("woff2");
+  unicode-range: U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/6d34e6559dd8.woff2") format("woff2");
+  unicode-range: U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/343e78251eb1.woff2") format("woff2");
+  unicode-range: U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/cloned/fonts/499ff429443c.woff2") format("woff2");
+  unicode-range: U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+html, body { overflow-x: clip; }
+}
